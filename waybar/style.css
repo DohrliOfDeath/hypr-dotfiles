@@ -1,0 +1,217 @@
+@define-color base00 #131513;
+@define-color base01 #242924;
+@define-color base02 #5e6e5e;
+@define-color base03 #687d68;
+@define-color base04 #809980;
+@define-color base05 #8ca68c;
+@define-color base06 #cfe8cf;
+@define-color base07 #f4fbf4;
+@define-color yellow #e6193c;
+@define-color orange #87711d;
+@define-color red #98981b;
+@define-color magenta #29a329;
+@define-color violet #1999b3;
+@define-color blue #3d62f5;
+@define-color cyan #ad2bee;
+@define-color green #e619c3;
+
+* {
+  font-family: "3270 Mono Nerd Font";
+  min-height: 14px;
+  font-size: 12px;
+  border: none;
+  border-radius: 6px;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  text-shadow: none;
+  background-color: transparent;
+}
+
+tooltip,
+menu,
+#workspaces,
+#clock,
+#backlight,
+#network,
+#battery,
+#custom-weather,
+#custom-power {
+  background: @base01;
+  padding: 7px 8px;
+  margin: 0;
+  border-radius: 6px;
+}
+
+
+#workspaces {
+  background: @base01;
+  margin: 0;
+  margin-left: 3px;
+  padding: 0;
+  font-weight: bold;
+  font-style: normal;
+  opacity: 1;
+  font-size: 20px;
+  border-radius: 6px;
+}
+
+#workspaces button {
+  padding: 0px 3px;
+  margin: 3px;
+  border-radius: 6px;
+  border: none;
+  transition: all 0.2s ease-in-out;
+  opacity: 0.8;
+}
+
+#workspaces button.active {
+  color: @base02;
+  background: @base05;
+  min-width: 20px;
+  opacity: 1;
+}
+
+#workspaces button:hover {
+  color: @base05;
+  background: @base01;
+  opacity: 1;
+  animation: none;
+}
+
+#workspaces button:not(.active) {
+  color: @base03;
+}
+
+#cpu {
+  color: @base05;
+  padding: 0px 8px 0px 15px;
+  background: @base01;
+  margin-left: 2px;
+  border-radius: 6px 0 0 6px;
+}
+
+#memory {
+  color: @base05;
+  padding: 0px 15px 0px 8px;
+  background: @base01;
+  margin-right: 1px;
+  border-radius: 0 6px 6px 0;
+}
+
+#network.speed {
+  background: @base01;
+  padding: 0px 2px;
+  min-width: 10px;
+  color: @base05;
+  border-radius: 6px;
+}
+
+#network.ip {
+  background: @base01;
+  padding: 0px 16px;
+  color: @base05;
+  border-radius: 10px;
+}
+#custom-weather {
+  background: @base01;
+  color: @base05;
+}
+#clock {
+  padding: 0 15px;
+  color: @base05;
+  border-radius: 6px;
+}
+
+window#waybar {
+  border-radius: 6px;
+  padding: 2px;
+  box-shadow: none;
+}
+
+#window {
+  color: @base05;
+  background: @base01;
+  padding: 6px;
+  margin: 0px 2px;
+}
+
+#temperature.gpu {
+  padding: 0px 12px;
+  margin-right: 2px;
+  color: @base05;
+  background: @base01;
+  border-radius: 6px;
+}
+#temperature.gpu.critical{
+  color: @red;
+}
+
+#backlight {
+  padding: 0 8px;
+  margin: 0 1px;
+  color: @beige;
+  border-radius: 6px 6px;
+}
+
+#network {
+  padding: 0px 8px;
+  color: #cba6f7;
+  border-radius: 6px;
+  margin: 0 1px;
+  min-width: 30px;
+  padding: 0 8px;
+}
+
+#battery {
+  color: @mint;
+  min-width: 30px;
+  padding-left: 5px;
+  margin-left: 1px;
+  margin-right: 3px;
+  padding-right: 5px;
+  border-radius: 6px;
+}
+
+#battery.charging {
+  color: #a6e3a1;
+  background: @base01;
+  border-radius: 6px;
+}
+
+#battery.good:not(.charging) {
+  color: #74c7ec;
+  background: @base01;
+  border-radius: 6px;
+}
+
+#battery.warning:not(.charging) {
+  color: #74c7ec;
+  background: @base01;
+  border-radius: 6px;
+}
+
+#battery.low:not(.charging) {
+  color: #f38ba8;
+  background: @base01;
+  border-radius: 6px;
+}
+
+#battery.critical:not(.charging) {
+  color: #f38ba8;
+  background: @base01;
+  animation-name: blink;
+  animation-duration: 0.75s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  border-radius: 6px;
+}
+
+@keyframes blink {
+  to {
+    color: #f38ba8;
+    background: #f2cdcd;
+  }
+}
+
